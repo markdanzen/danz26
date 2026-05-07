@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Alex Rivera — Software Engineer",
-  description: "Portfolio of Alex Rivera, a software engineer building clean web applications.",
+  title: "Sanity CMS",
+  description: "Wellevate Sanity CMS Template",
 };
 
 export default function RootLayout({
