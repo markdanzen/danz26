@@ -1,4 +1,6 @@
 import { defineQuery } from 'groq'
+import { groq } from 'next-sanity'
+
 
 export const introQuery = defineQuery(`*[_type == "intro"][0]{
   name, role, bio, email, githubUrl, linkedinUrl, personalUrl
@@ -46,3 +48,56 @@ export type SkillsResult = Array<{
   _id: string
   name: string | null
 }>
+
+
+export const postsQuery = defineQuery(`
+  *[_type == "post"] | order(publishedAt desc) {
+    _id,
+    title,
+    slug,
+    author,
+    publishedAt,
+    excerpt,
+    category,
+    readTime,
+    "mainImage": mainImage { asset, alt }
+  }
+`)
+
+export type PostsResult = Array<{
+  _id: string
+  title: string | null
+  slug: { current: string | null } | null
+  author: string | null
+  publishedAt: string | null
+  excerpt: string | null
+  category: string | null
+  readTime: number | null
+  mainImage: { asset: unknown; alt: string | null } | null
+}>
+
+export const postBySlugQuery = defineQuery(`
+  *[_type == "post" && slug.current == $slug][0] {
+    _id,
+    title,
+    slug,
+    author,
+    publishedAt,
+    excerpt,
+    category,
+    readTime,
+    body
+  }
+`)
+
+export type PostBySlugResult = {
+  _id: string
+  title: string | null
+  slug: { current: string | null } | null
+  author: string | null
+  publishedAt: string | null
+  excerpt: string | null
+  category: string | null
+  readTime: number | null
+  body: unknown[] | null
+} | null
