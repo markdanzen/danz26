@@ -12,5 +12,6 @@ export const introSchema = defineType({
     defineField({ name: 'githubUrl', title: 'GitHub URL', type: 'url' }),
     defineField({ name: 'linkedinUrl', title: 'LinkedIn URL', type: 'url' }),
     defineField({ name: 'personalUrl', title: 'Personal URL', type: 'url' }),
+    defineField({ name: 'whatsappNum', title: 'WhatsApp Number', type: 'string' }),
   ],
 })

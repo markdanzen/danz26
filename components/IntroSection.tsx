@@ -57,6 +57,16 @@ export default async function IntroSection() {
             Personal Website
           </a>
         )}
+        {intro.whatsappNum && (
+          <a
+            href={`https://wa.me/${intro.whatsappNum}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-zinc-900 transition-colors"
+          >
+            WhatsApp
+          </a>
+        )}
       </div>
     </section>
   )

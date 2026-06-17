@@ -1,9 +1,8 @@
 import { defineQuery } from 'groq'
-import { groq } from 'next-sanity'
 
 
 export const introQuery = defineQuery(`*[_type == "intro"][0]{
-  name, role, bio, email, githubUrl, linkedinUrl, personalUrl
+  name, role, bio, email, githubUrl, linkedinUrl, personalUrl, whatsappNum
 }`)
 
 export type IntroResult = {
@@ -14,6 +13,7 @@ export type IntroResult = {
   githubUrl: string | null
   linkedinUrl: string | null
   personalUrl: string | null
+  whatsappNum: string | null
 } | null
 
 export const experiencesQuery = defineQuery(`*[_type == "experience"] | order(order asc){
